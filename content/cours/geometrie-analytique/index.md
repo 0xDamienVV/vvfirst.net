@@ -1,6 +1,6 @@
 ---
-title: Géométrie analytique
+title: Géométrie Analytique
 order: 2
 ---
-> Ce cours décrit le plan $\mathbb{R}^2$ et l'espace $\mathbb{R}^3$ par des vecteurs, puis par des coordonnées.  
-> Il utilise le produit scalaire pour étudier droites, distances, angles, droites remarquables du triangle et transformations.
+
+> Ce cours présente les outils géométriques et algébriques pour étudier le plan (et l'espace) : vecteurs, produit scalaire, droites, repères et coordonnées, ainsi que les transformations géométriques (homothéties, rotations, projections et symétries).
