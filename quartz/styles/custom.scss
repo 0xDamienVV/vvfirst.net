@@ -34,21 +34,36 @@ code, pre, pre * {
 
 html {
   font-size: 22px;
+
+  @media all and ($mobile) {
+    font-size: 18px;
+  }
 }
 
 .page {
   max-width: 100%;
   padding: 0 1.5rem;
+
+  @media all and ($mobile) {
+    padding: 0 0.5rem;
+  }
 }
 
-.page > #quartz-body {
-  grid-template-columns: 15rem minmax(0, 1fr) 15rem;
-  gap: 2.5rem;
+// Grille élargie uniquement sur desktop : en dessous, la grille responsive de Quartz s'applique.
+@media all and ($desktop) {
+  .page > #quartz-body {
+    grid-template-columns: 15rem minmax(0, 1fr) 15rem;
+    gap: 2.5rem;
+  }
 }
 
 .page-title {
   white-space: nowrap;
   font-size: 1.4rem; /* un peu plus petit que le texte courant */
+
+  @media all and ($mobile) {
+    white-space: normal;
+  }
 }
 
 .page article,
