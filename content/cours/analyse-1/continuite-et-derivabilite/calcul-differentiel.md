@@ -16,6 +16,13 @@ $$\frac{f(x) - f(x_0)}{x - x_0}$$
 
 Si $f'(x_0)$ existe, il représente la **pente** de la [[cours/geometrie-analytique/droites-en-coordonnees/equations-cartesiennes-et-parametriques|droite]] tangente $T$ au graphe de $f$ au point $(x_0, f(x_0))$, dont l'équation est :
 $$T : y = f(x_0) + f'(x_0)(x - x_0)$$
+Si $f'(x_0) \neq 0$, la **droite normale** $N$ au graphe en $(x_0, f(x_0))$ est la droite perpendiculaire à $T$ passant par ce point, de pente $-\frac{1}{f'(x_0)}$ :
+$$N : y = f(x_0) - \frac{1}{f'(x_0)}(x - x_0)$$
+*(Si $f'(x_0) = 0$, la normale est la droite verticale $x = x_0$.)*
+
+> [!tip] Angle entre deux courbes
+> Si les graphes de $f$ et $g$ se coupent en $(x_0, y_0)$ où $f$ et $g$ sont dérivables, l'angle $\varphi \in \left[0, \frac{\pi}{2}\right]$ entre les deux courbes est l'angle entre leurs tangentes de pentes $m_1 = f'(x_0)$ et $m_2 = g'(x_0)$ (voir [[cours/analyse-2/trigonometrie-et-formules/formules-trigonometriques|formules d'addition de $\tan$]]) :
+> $$\tan(\varphi) = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right| \qquad (\text{ou } \varphi = \frac{\pi}{2} \text{ si } m_1 m_2 = -1)$$
 
 ### Exemples
 1. **Tangente classique :** pour $f(x) = x^2$ en $x_0 = \frac{1}{2}$ :
@@ -46,6 +53,9 @@ $f$ est dérivable en $x_0$ si et seulement si $f'_g(x_0)$ et $f'_d(x_0)$ existe
 
 Si $f$ est dérivable en tout point d'un [[cours/algebre-lineaire/ensembles/intervalles|intervalle]] $I$, on dit que $f$ est **dérivable sur $I$**, et on note $f' : I \to \mathbb{R}$ sa **fonction dérivée**.  
 Si $f'$ est elle-même dérivable sur $I$, on note $f'' = (f')'$ la **dérivée seconde**, et par [[cours/analyse-1/suites-et-series/suites-et-recurrence#raisonnement-par-récurrence|récurrence]] $f^{(n)} = (f^{(n-1)})'$ la dérivée $n$-ième. On dit que $f$ est de classe $C^k(I)$ si $f^{(k)}$ existe et est continue sur $I$.
+
+> [!tip] Continûment dérivable ($C^1$) et limite de la dérivée
+> Une fonction dérivable sur $I$ n'a pas nécessairement une dérivée continue. Toutefois, si $f$ est **continue en $x_0$**, dérivable sur un voisinage épointé de $x_0$, et si $\lim_{x \to x_0} f'(x) = L \in \mathbb{R}$, alors $f$ est dérivable en $x_0$ et $f'(x_0) = L$ (d'où $f$ est $C^1$ en $x_0$).
 
 > [!definition] Règles de dérivation
 > Soient $u, v$ deux fonctions dérivables en $x$ et $\lambda, \mu \in \mathbb{R}$ :
@@ -146,3 +156,21 @@ Soit $f$ deux fois dérivable sur un intervalle $I$ :
 - Si $f''(x) \le 0$ sur $I$, $f$ est **concave** sur $I$ (son graphe est en dessous de ses tangentes).
 - Un point $x_0$ où $f''$ s'annule en **changeant de signe** est un **point d'inflexion** (la tangente traverse le graphe).
 - **Test de la dérivée seconde :** si $f'(x_0) = 0$ et $f''(x_0) > 0$ (resp. $< 0$), alors $x_0$ est un **minimum local** (resp. **maximum local**) strict de $f$.
+
+## Approximation linéaire
+
+Si $f$ est dérivable en $x_0$, on peut approcher $f(x)$ au voisinage de $x_0$ par sa tangente. En posant $x = x_0 + \Delta x$ ($\Delta x$ petit) :
+
+> [!definition] Approximation linéaire
+> $$f(x_0 + \Delta x) \approx f(x_0) + f'(x_0)\,\Delta x$$
+> L'erreur commise tend vers $0$ plus vite que $\Delta x$ lorsque $\Delta x \to 0$.
+
+### Exemple
+Pour estimer $\sqrt[4]{16.032}$, on pose $f(x) = \sqrt[4]{x}$, $x_0 = 16$ et $\Delta x = 0.032$. Comme $f'(x) = \frac{1}{4\sqrt[4]{x^3}}$, on a $f(16) = 2$ et $f'(16) = \frac{1}{32}$, d'où :
+$$\sqrt[4]{16.032} \approx 2 + \frac{0.032}{32} = 2.001$$
+
+## Dérivées d'ordre supérieur
+
+Pour trouver une formule générale pour $f^{(n)}(x)$ ($n \in \mathbb{N}^*$), on calcule les premières dérivées $f', f'', f''', \dots$ afin de conjecturer la formule, puis on la démontre par [[cours/analyse-1/suites-et-series/suites-et-recurrence#raisonnement-par-récurrence|récurrence]] :
+- $\big(x^{-k}\big)^{(n)} = (-1)^n \dfrac{(k+n-1)!}{(k-1)!}\,x^{-(k+n)}$ *(par exemple, $(x^{-3})^{(n)} = \frac{1}{2}(-1)^n(n+2)!\,x^{-(n+3)}$)*.
+- $\big(\sin(ax)\big)^{(n)} = a^n \sin\left(ax + \dfrac{n\pi}{2}\right)$ et $\big(\cos(ax)\big)^{(n)} = a^n \cos\left(ax + \dfrac{n\pi}{2}\right)$.

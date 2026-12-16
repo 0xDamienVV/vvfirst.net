@@ -60,3 +60,24 @@ On lit en une seule étape :
 - $\operatorname{Im}(f + I_2) = \operatorname{Vect}\big((3, 1)\big) = \ker(f - 2I_2)$ *(directement l'autre sous-espace propre sans avoir besoin de calculer $A - 2I_2$ !)*
 
 La base $\mathcal{B} = \big((-1, 1),\ (3, 1)\big)$ est donc une base propre de $f$, dans laquelle $[f]_{\mathcal{B}} = \begin{pmatrix} -1 & 0 \\ 0 & 2 \end{pmatrix}$.
+
+# Cas des matrices symétriques
+
+> [!definition] Théorème spectral en dimension $2$
+> Toute matrice symétrique réelle $A = \begin{pmatrix} \alpha & \beta \\ \beta & \gamma \end{pmatrix} \in \mathcal{M}_2(\mathbb{R})$ est **toujours diagonalisable**.
+> 
+> De plus, si $f \neq \alpha I_2$ (donc $\Delta > 0$), ses deux sous-espaces propres sont deux droites vectorielles **[[cours/geometrie-analytique/produit-scalaire/definition-et-proprietes|orthogonales]]** (dans $\mathbb{R}^2$ muni du produit scalaire usuel).
+
+> [!example] Vérification
+> Le discriminant du polynôme caractéristique vaut :
+> $$\Delta = (\alpha + \gamma)^2 - 4(\alpha\gamma - \beta^2) = (\alpha - \gamma)^2 + 4\beta^2 \ge 0$$
+> - Si $\Delta > 0$, $f$ possède deux valeurs propres distinctes et est diagonalisable.
+> - Si $\Delta = 0$, alors $\alpha = \gamma$ et $\beta = 0$, donc $A = \alpha I_2$ est déjà diagonale.
+
+# Théorème de Cayley-Hamilton
+
+> [!definition] Théorème de Cayley-Hamilton (en dimension $2$)
+> Toute matrice $A \in \mathcal{M}_2(\mathbb{R})$ annule son propre [[valeurs-et-vecteurs-propres#polynôme-caractéristique|polynôme caractéristique]] $\chi_A(x) = x^2 - \operatorname{tr}(A)\,x + \det(A)$ :
+> $$A^2 - \operatorname{tr}(A)\,A + \det(A)\,I_2 = 0$$
+
+Ce résultat est très utile pour exprimer $A^2$ (et par récurrence toute puissance $A^n$) comme combinaison linéaire de $A$ et $I_2$, ou pour calculer l'[[cours/algebre-lineaire/matrices/trace-determinant-inversibilite|inverse]] $A^{-1} = \frac{1}{\det(A)}(\operatorname{tr}(A)I_2 - A)$ lorsque $\det(A) \neq 0$.
